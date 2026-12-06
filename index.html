@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06170f">
+  <title>BushUP — Collectibles</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <button class="round-icon" id="menuBtn" aria-label="Меню">☰</button>
+    <div class="brand">
+      <svg viewBox="0 0 100 72" class="crown" aria-label="Корона BushUP">
+        <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".5" stop-color="#e4bd53"/><stop offset="1" stop-color="#a87519"/></linearGradient></defs>
+        <path d="M12 19 30 35 49 7 68 35 88 18 79 57H21Z" fill="url(#gold)" stroke="#ffedaa" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="12" cy="17" r="5" fill="#ffedaa"/><circle cx="49" cy="6" r="5" fill="#ffedaa"/><circle cx="89" cy="16" r="5" fill="#ffedaa"/>
+        <path d="M25 47H75M29 57V64H71V57" fill="none" stroke="#f8d879" stroke-width="4" stroke-linecap="round"/>
+        <path d="M49 28 57 38 49 47 41 38Z" fill="#08734a" stroke="#fff0a8" stroke-width="1.5"/>
+      </svg>
+      <strong>Bush<span>UP</span></strong>
+      <small>COLLECTIBLES CLUB</small>
+    </div>
+    <button class="round-icon" id="profileBtn" aria-label="Профиль">♙</button>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ — ТВОЯ ИСТОРИЯ</div>
+    <h1>Собирай редкое.<br><span>Создавай своё.</span></h1>
+    <p>Открывай бесплатные наборы, собирай предметы и повышай уровень коллекции.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>Уровень</span><strong id="level">1</strong></div>
+    <div class="stat"><span>Предметы</span><strong id="itemCount">0 / 12</strong></div>
+    <div class="stat"><span>Очки клуба</span><strong id="points">0</strong></div>
+  </section>
+
+  <section class="section-head">
+    <div><div class="eyebrow">БЕСПЛАТНЫЕ НАБОРЫ</div><h2>Выбери кейс</h2></div>
+    <span class="tag">БЕЗ ПОКУПОК</span>
+  </section>
+  <section class="cases">
+    <article class="case-card green">
+      <div class="case-visual">🌿<span class="spark">✦</span></div>
+      <div class="case-info"><h3>Изумрудный</h3><p>Базовая коллекция</p><button class="open-case" data-case="emerald">Открыть бесплатно</button></div>
+    </article>
+    <article class="case-card gold">
+      <div class="case-visual">👑<span class="spark">✦</span></div>
+      <div class="case-info"><h3>Королевский</h3><p>Коллекция BushUP</p><button class="open-case" data-case="royal">Открыть бесплатно</button></div>
+    </article>
+  </section>
+
+  <section class="section-head">
+    <div><div class="eyebrow">ТВОИ НАХОДКИ</div><h2>Коллекция</h2></div>
+    <button class="text-btn" id="allItemsBtn">Все предметы →</button>
+  </section>
+  <section id="collection" class="collection">
+    <div class="empty-state"><span>♧</span><strong>Коллекция ждёт начала</strong><p>Открой бесплатный набор, чтобы получить первый предмет.</p></div>
+  </section>
+
+  <section class="upgrade-panel">
+    <div class="upgrade-copy"><div class="eyebrow">МАСТЕРСКАЯ</div><h2>Улучши предмет</h2><p>Объединяй два одинаковых предмета и получай следующую версию. Без случайных ставок.</p></div>
+    <div class="upgrade-icon">⚒️</div>
+    <button id="upgradeBtn" class="primary-btn">Проверить улучшения</button>
+    <p id="upgradeMessage" class="hint">Для улучшения нужны два одинаковых предмета.</p>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav active" data-tab="Главная"><span>⌂</span>Главная</button>
+    <button class="nav" data-tab="Наборы"><span>▣</span>Наборы</button>
+    <button class="nav" data-tab="Коллекция"><span>♧</span>Коллекция</button>
+    <button class="nav" data-tab="Профиль"><span>♙</span>Профиль</button>
+  </nav>
+  <footer><span>♛</span> BushUP · VIRTUAL COLLECTIBLES ONLY<br><small>Предметы виртуальные, не продаются и не обмениваются на деньги.</small></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
